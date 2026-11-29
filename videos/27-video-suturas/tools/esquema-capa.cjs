@@ -4,12 +4,12 @@ const path = require('path');
 const { abrir } = require('./servidor.cjs');
 
 const PASTA = path.join(__dirname, '..');
-const { chromium, CANAL } = require('./ambiente.cjs');
+const { chromium, LANCAR } = require('./ambiente.cjs');
 const t = Number(process.argv[2] || 22.6);
 
 (async () => {
   const { url, fechar } = await abrir();
-  const nav = await chromium.launch({ channel: CANAL, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'] });
+  const nav = await chromium.launch(LANCAR);
   const aba = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
   await aba.goto(url + '/' + path.basename(PASTA) + '/src/index.html?sem-laser');
   await aba.evaluate(() => window.ready);
