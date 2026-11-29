@@ -1,6 +1,7 @@
 """Voz, trilha e efeitos do vídeo pelo ElevenLabs.
 
-A chave vem da variável de ambiente ELEVENLABS_API_KEY; nunca é gravada em arquivo.
+A chave vem da variável de ambiente ELEVENLABS_API_KEY; nunca é gravada em arquivo. Sem ela, a chamada vai
+sem o cabeçalho xi-api-key (para quando um proxy o injeta, como na sessão na nuvem).
   python tools/elevenlabs.py conta                  -> plano e caracteres disponíveis
   python tools/elevenlabs.py vozes                  -> vozes da conta e vozes pt-BR da biblioteca
   python tools/elevenlabs.py voz <voice_id>         -> narração de roteiro/narracao.txt com o tempo de cada letra (multilingual v2)
@@ -19,17 +20,17 @@ AUDIO.mkdir(parents=True, exist_ok=True)
 API = 'https://api.elevenlabs.io'
 
 
-def key() -> str:
+def auth() -> dict:
+    """Cabeçalho da chave. Sem ELEVENLABS_API_KEY, vai sem ele: num ambiente cujo proxy injeta o xi-api-key
+    (sessão na nuvem), a chamada sai autenticada assim mesmo; sem proxy, a API responde 401."""
     k = os.environ.get('ELEVENLABS_API_KEY')
-    if not k:
-        raise SystemExit('Defina ELEVENLABS_API_KEY')
-    return k
+    return {'xi-api-key': k} if k else {}
 
 
 def call(method: str, path: str, body=None, raw=False, timeout=300):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(API + path, data=data, method=method, headers={
-        'xi-api-key': key(), 'Content-Type': 'application/json', 'Accept': '*/*'})
+        **auth(), 'Content-Type': 'application/json', 'Accept': '*/*'})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             payload = r.read()
@@ -246,7 +247,7 @@ def conferir(destino: str = ''):
                  + mp3.read_bytes() + b'\r\n')
     parts.append(f'--{boundary}--\r\n'.encode())
     req = urllib.request.Request(API + '/v1/speech-to-text', data=b''.join(parts), method='POST', headers={
-        'xi-api-key': key(), 'Content-Type': f'multipart/form-data; boundary={boundary}'})
+        **auth(), 'Content-Type': f'multipart/form-data; boundary={boundary}'})
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
             res = json.loads(r.read())

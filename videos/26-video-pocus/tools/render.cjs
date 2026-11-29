@@ -1,5 +1,5 @@
 // Fotografa src/index.html quadro a quadro (1080 × 1920, 30 fps) e manda direto ao ffmpeg, com o áudio mixado.
-// Sobe um servidor local para a pasta TIKTOK/ (o Medbot 3D, em three.js, não carrega por file://) e usa a GPU do Edge.
+// Sobe um servidor local para a pasta TIKTOK/ (o Medbot 3D, em three.js, não carrega por file://) e usa a GPU do Edge (ou o WebGL por software do Chromium, no Linux: ver ambiente.cjs).
 //   node tools/render.cjs --deixas                     grava out/deixas.json (os instantes dos efeitos sonoros, para tools/mix.py)
 //   node tools/render.cjs --stills 1,5.5,20            instantes soltos em out/stills/
 //   node tools/render.cjs [--ate 12] [--saida x.mp4]   o vídeo (ou o começo dele) com out/audio-final.wav
@@ -9,7 +9,7 @@ const { spawn } = require('child_process');
 const { abrir } = require('./servidor.cjs');
 
 const PASTA = path.join(__dirname, '..');
-const { chromium, FFMPEG, CANAL } = require('./ambiente.cjs');
+const { chromium, FFMPEG, LANCAR } = require('./ambiente.cjs');
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 
 (async () => {
@@ -21,7 +21,7 @@ const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ?
   let navegador, aba;
   const abre = async () => {
     if (navegador) await navegador.close();
-    navegador = await chromium.launch({ channel: CANAL, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'] });
+    navegador = await chromium.launch(LANCAR);
     aba = await navegador.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
     aba.on('pageerror', (e) => erros.push(e.message));
     aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });

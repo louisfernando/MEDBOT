@@ -4,11 +4,11 @@ const path = require('path');
 const { abrir } = require('./servidor.cjs');
 
 const PASTA = path.join(__dirname, '..');
-const { chromium, CANAL } = require('./ambiente.cjs');
+const { chromium, LANCAR } = require('./ambiente.cjs');
 
 (async () => {
   const { url, fechar } = await abrir();
-  const nav = await chromium.launch({ channel: CANAL, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'] });
+  const nav = await chromium.launch(LANCAR);
   const aba = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
   await aba.goto(url + '/' + path.basename(PASTA) + '/src/capa.html');
   await aba.waitForFunction(() => window.pronto, null, { timeout: 60000 });
