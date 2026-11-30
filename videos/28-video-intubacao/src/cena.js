@@ -548,6 +548,8 @@ const selo = (t, t0, a, b, x, y, { alerta = false, tam = 60, ate = 999, rot = -3
   return `<div class="selo ${alerta ? 'alerta' : ''}" style="left:${x}px;top:${y}px;font-size:${tam}px;padding:${Math.round(tam * 0.26)}px ${Math.round(tam * 0.44)}px;transform:translate(-50%,-50%) scale(${s}) rotate(${rot}deg)">
     <span style="display:block;line-height:1.02">${a}</span>${b ? `<small style="display:block;font:700 .5em/1.2 var(--texto);opacity:.9;margin-top:6px;letter-spacing:0">${b}</small>` : ''}</div>`;
 };
+// anel em HTML (fica por cima das fotos reais, que também são HTML)
+const anelHTML = (x, y, r, cor, op) => (op <= 0.01 ? '' : `<div style="position:absolute;left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;border:7px solid ${cor};box-sizing:border-box;opacity:${op};filter:drop-shadow(0 0 8px ${cor})"></div>`);
 // foto real num quadro (com o crédito), recortada pela fração fx0..fx1 × fy0..fy1 da imagem
 function foto(t, id, R, t0, t1, { rot = 0, rotulo = '', recorte = [0, 0, 1, 1] } = {}) {
   const f = FOTOS[id];
@@ -861,7 +863,7 @@ function seek(t) {
   $('palco-svg').innerHTML = `<defs><clipPath id="cl0"><rect x="${VISOR.x}" y="${VISOR.y}" width="${VISOR.w}" height="${VISOR.h}" rx="40"/></clipPath></defs>
     <g clip-path="url(#cl0)" opacity="${visorOp}" transform="translate(540 625) scale(${entra * (0.9 + 0.1 * visorOp)}) translate(-540 -625)">${s}</g>${sobre}`;
   // a etiqueta ESQUEMA fica sempre por cima do desenho enquanto o esquema está na tela
-  if (visorOp > 0.01) h = `<div class="etq-esquema" style="left:${VISOR.x + 22}px;top:${VISOR.y + 18}px;opacity:${visorOp * clamp(entra)}">ESQUEMA</div>` + h;
+  if (visorOp > 0.01 && !r.fotoGrande) h = `<div class="etq-esquema" style="left:${VISOR.x + 22}px;top:${VISOR.y + 18}px;opacity:${visorOp * clamp(entra)}">ESQUEMA</div>` + h;
   $('cam').innerHTML = h;
 
   // ---- fim
@@ -1048,7 +1050,7 @@ function marcas(t, est, cam, P, quer0) {
     h += ptag(t, W.epiglote, 'epiglote', ...tag(P([660, 400])[0] + 70, P([660, 400])[1] + 10), { cls: 'escura', tam: 26, ate: W.enxergar - 0.1 });
     h += ptag(t, W.lamina, 'lâmina na valécula', ...tag(lam[0] + 140, lam[1] + 60), { tam: 26, ate: W.enxergar - 0.1 });
     const vis = janela(t, W.enxergar - 0.1, W.laringoscopio - 0.2, 0.3);
-    if (FOTOS.glote) h += foto(t, 'glote', { x: 80, y: 280, w: 380, h: 300 }, W.enxergar - 0.1, W.laringoscopio - 0.2, { rotulo: 'visão real da laringoscopia' });
+    if (FOTOS.glote) h += foto(t, 'glote', { x: 80, y: 280, w: 380, h: 300 }, W.enxergar - 0.1, W.laringoscopio - 0.2, { rotulo: 'glote real' });
     else s += insercao(260, 430, 150, vis, glote(260, 430, 150, 0.8), { rotulo: 'VISÃO DO LARINGOSCÓPIO' });
     h += ptag(t, W.pregas, 'pregas vocais', ...tag(gl[0] + 150, gl[1]), { tam: 26, ate: W.laringoscopio - 0.2 });
     quer(t >= W.pregas ? gl : t >= W.lamina ? lam : t >= W.epiglote ? P([630, 410]) : t >= W.lingua ? P([680, 320]) : P([830, 220]));
@@ -1146,11 +1148,21 @@ function marcas(t, est, cam, P, quer0) {
         <text x="${d[0] - 10}" y="${d[1] + 40}" font-family="Bricolage Grotesque" font-weight="800" font-size="34" fill="${ALERTA}" text-anchor="middle">~25°</text>
         <text x="${e2[0] + 10}" y="${e2[1] + 40}" font-family="Bricolage Grotesque" font-weight="800" font-size="34" fill="#9FB4BA" text-anchor="middle">~45°</text></g>`;
     }
-    h += chip(t, W.bronquio, 'brônquio principal direito', 540, 310, { cls: 'alerta', tam: 32 });
+    h += chip(t, W.bronquio, 'brônquio principal direito', 540, FOTOS.seletiva && t < W.vertical - 0.2 ? 960 : 310, { cls: 'alerta', tam: 32 });
+    if (FOTOS.seletiva) {
+      const RS = { x: 150, y: 272, w: 780, h: 640 }, rr = FOTOS.seletiva.recorte;
+      const t0 = W.bronquio - 0.05, t1 = W.vertical - 0.2;
+      h += foto(t, 'seletiva', RS, t0, t1, { rotulo: 'raio-X real', recorte: rr });
+      const a1 = [RS.x + (FOTOS.seletiva.ponta[0] - rr[0]) / (rr[2] - rr[0]) * RS.w, RS.y + (FOTOS.seletiva.ponta[1] - rr[1]) / (rr[3] - rr[1]) * RS.h];
+      if (t >= t0 + 0.4 && t < t1 + 0.2) h += anelHTML(a1[0], a1[1], 34 * back(clamp((t - t0 - 0.4) / 0.4)), ALERTA, surge(t, t0 + 0.4, 0.3) * (1 - surge(t, t1, 0.2)));
+      h += ptag(t, t0 + 0.5, 'ponta no brônquio direito', a1[0] + 230, a1[1] - 70, { cls: 'alerta', tam: 28, ate: t1 });
+    }
     const pd = P([400, 880]), pe = P([800, 880]);
     h += ptag(t, W.soUm, 'D ventila', pd[0], pd[1] - 20, { tam: 28 });
     h += ptag(t, W.soUm + 0.25, 'E colapsa', pe[0], pe[1] - 20, { cls: 'alerta', tam: 28 });
-    quer(t >= W.soUm ? pe : t >= W.vertical ? br : t >= W.bronquio ? br : car);
+    const fotoSel = FOTOS.seletiva && t >= W.bronquio - 0.05 && t < W.vertical - 0.1;
+    if (fotoSel) { const RS = { x: 150, y: 272, w: 780, h: 640 }, rr = FOTOS.seletiva.recorte; quer(t >= W.bronquio + 0.35 ? [RS.x + (FOTOS.seletiva.ponta[0] - rr[0]) / (rr[2] - rr[0]) * RS.w, RS.y + (FOTOS.seletiva.ponta[1] - rr[1]) / (rr[3] - rr[1]) * RS.h] : [540, 960]); }
+    else quer(t >= W.soUm ? pe : t >= W.vertical ? br : t >= W.bronquio ? br : car);
   }
   // marca: a régua do tubo na comissura, 21 e 23 cm; ausculta; o raio-X real com a ponta acima da carina
   if (em(t, 'marca')) {
@@ -1159,19 +1171,17 @@ function marcas(t, est, cam, P, quer0) {
     h += chip(t, W.mulher, 'MULHER ~21 cm', 300, 820, { tam: 34, ate: W.auscultaM - 0.3 });
     h += chip(t, W.homem, 'HOMEM ~23 cm', 780, 820, { tam: 34, ate: W.auscultaM - 0.3 });
     h += ptag(t, W.auscultaM + 0.2, `${IC.estetoscopio} os dois hemitórax`, 540, 320, { tam: 30, ate: W.issoM - 0.1 });
-    const RX = { x: 170, y: 270, w: 740, h: 700 };
+    const RX = { x: 170, y: 262, w: 740, h: 700 };
     if (FOTOS.rx) {
       h += foto(t, 'rx', RX, W.raiox - 0.1, C.resumo[0] - 0.15, { rotulo: 'raio-X real', recorte: FOTOS.rx.recorte });
-      const pp = FOTOS.rx.ponta, ca = FOTOS.rx.carina, rr = FOTOS.rx.recorte;
+      const rr = FOTOS.rx.recorte;
       const RXP = ([fx, fy]) => [RX.x + (fx - rr[0]) / (rr[2] - rr[0]) * RX.w, RX.y + (fy - rr[1]) / (rr[3] - rr[1]) * RX.h];
-      const a1 = RXP(pp), a2 = RXP(ca);
-      if (t >= W.pontaM) sobre += `<g opacity="${surge(t, W.pontaM, 0.3)}"><circle cx="${a1[0]}" cy="${a1[1]}" r="${30 * back(clamp((t - W.pontaM) / 0.4))}" fill="none" stroke="${LIMA}" stroke-width="6" class="neon"/></g>`;
-      if (t >= W.carina) sobre += `<g opacity="${surge(t, W.carina, 0.3)}"><path d="M${a2[0] - 60} ${a2[1] - 40} L${a2[0]} ${a2[1]} L${a2[0] + 60} ${a2[1] - 40}" fill="none" stroke="#5FD9FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-      if (t >= W.acima) sobre += `<g opacity="${surge(t, W.acima, 0.3)}"><path d="M${a1[0] + 50} ${a1[1]} L${a1[0] + 50} ${a2[1]}" stroke="${LIMA}" stroke-width="5"/><path d="M${a1[0] + 38} ${a1[1]} h24 M${a1[0] + 38} ${a2[1]} h24" stroke="${LIMA}" stroke-width="5"/></g>`;
-      h += ptag(t, W.pontaM + 0.1, 'ponta do tubo', ...tag(a1[0] + 170, a1[1] - 20), { tam: 26 });
-      h += ptag(t, W.carina + 0.05, 'carina', ...tag(a2[0] + 140, a2[1] + 40), { cls: 'escura', tam: 26 });
-      h += ptag(t, W.acima + 0.1, 'acima da carina', ...tag(a1[0] + 175, (a1[1] + a2[1]) / 2 + 30), { tam: 26 });
-      quer(t >= W.carina ? a2 : t >= W.pontaM ? a1 : t >= W.raiox ? [RX.x + RX.w / 2, RX.y + 200] : P(CARINA));
+      const a1 = RXP(FOTOS.rx.ponta);
+      // a carina não é nítida nesta radiografia: marca-se só a ponta do tubo, com a distância de referência
+      if (t >= W.pontaM) h += anelHTML(a1[0], a1[1], 34 * back(clamp((t - W.pontaM) / 0.4)), LIMA, surge(t, W.pontaM, 0.3) * (1 - surge(t, C.resumo[0] - 0.15, 0.25)));
+      h += ptag(t, W.pontaM + 0.1, 'ponta do tubo', ...tag(a1[0] + 190, a1[1] - 10), { tam: 30 });
+      h += chip(t, W.acima, 'cerca de 5 cm acima da carina', 540, 340, { tam: 32 });
+      quer(t >= W.acima ? [540, 340] : t >= W.pontaM ? a1 : [RX.x + RX.w / 2, RX.y + 200]);
     } else {
       // sem foto aberta: a ponta e a carina no próprio esquema
       const pt = P([TRAQ_X, ponto(R_TRAQ, est.s).y]), ca = P(CARINA);
@@ -1192,6 +1202,8 @@ function marcas(t, est, cam, P, quer0) {
     const k = W.rs.filter((x) => x <= t + 0.05).length - 1;
     quer(t >= W.cada ? [540, 640] : k >= 0 ? alvos[k] : P([600, 500]));
   }
+  // foto real grande cobrindo o visor: a etiqueta ESQUEMA sai
+  out.fotoGrande = (FOTOS.rx && t >= W.raiox - 0.1 && t < C.resumo[0]) || (FOTOS.seletiva && t >= W.bronquio - 0.05 && t < W.vertical - 0.1);
   out.s = s; out.h = h; out.sobre = sobre;
   return out;
 }

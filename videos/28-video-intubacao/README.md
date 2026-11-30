@@ -18,7 +18,7 @@ O cenário é um corte sagital esquemático (cabeça de perfil para a direita, c
 - **Máscara**: máscara e bolsa no rosto; a cada compressão, partículas de ar para a traqueia e para o esôfago; o estômago infla; no "devolve", o conteúdo gástrico sobe pelo esôfago e desce pela traqueia até o pulmão direito (mancha escura), BRONCOASPIRAÇÃO.
 - **Encruzilhada**: zoom na faringe, traqueia acesa em lima e esôfago em laranja, seta que bifurca, pílulas TRAQUEIA e ESÔFAGO.
 - **Tubo às cegas**: o tubo desce, hesita na bifurcação e escorrega para o esôfago (tremor, alerta).
-- **1 · Laringoscópio**: a lâmina entra, a ponta vai à valécula, levanta a língua e a epiglote; inserção circular com a visão do laringoscópio (pregas vocais em V, desenhada); o tubo passa entre as pregas.
+- **1 · Laringoscópio**: a lâmina entra, a ponta vai à valécula, levanta a língua e a epiglote; quadro com a glote real (pregas vocais em V); o tubo passa entre as pregas.
 - **Apneia**: monitor com a SpO₂ despencando e o cronômetro correndo.
 - **2 · Pré-oxigenação**: ícone de rewind ("ANTES"), máscara com O₂ a 100% e 3 minutos; inserção do alvéolo com o N₂ saindo e o O₂ entrando; depois a apneia com o cronômetro em 4 min e a SpO₂ segurando alta.
 - **Vazamento**: zoom na traqueia, a folga entre tubo e parede, o ar voltando pela folga e as gotas de secreção descendo até o pulmão.
@@ -27,24 +27,23 @@ O cenário é um corte sagital esquemático (cabeça de perfil para a direita, c
 - **4 · Cufômetro**: o manômetro ligado ao balão piloto, ponteiro de 58 para 25 cmH₂O, faixa verde de 20 a 30 no mostrador; no "é por isso que", dedos apertando o balão piloto com um X vermelho (esquema).
 - **Esôfago**: o tubo volta ao esôfago, SpO₂ ainda 99 (SATURAÇÃO TARDIA), fast-forward "minutos depois" e a queda; o Medbot ausculta o tórax com cara desconfiada.
 - **5 · Capnografia** (o clímax, com o `riser`): monitor grande, CO₂ saindo pelo tubo, ondas quadradas com platô a cada 3 s; no "sem curva", a linha reta vermelha e o selo SEM CURVA, LUGAR ERRADO.
-- **Seletiva**: plano do tórax, o tubo passa da carina e entra no brônquio principal direito (ângulos de ~25° e ~45° desenhados); o pulmão esquerdo fica cinza e colapsado.
-- **6 · Marca do tubo**: close na comissura com a régua em cm no tubo, MULHER ~21 cm e HOMEM ~23 cm; o Medbot ausculta os dois hemitórax; ponta do tubo e carina marcadas no esquema.
+- **Seletiva**: plano do tórax, o tubo passa da carina e entra no brônquio principal direito com a radiografia real do tubo no brônquio direito; depois os ângulos de ~25° e ~45° desenhados e o pulmão esquerdo cinza e colapsado.
+- **6 · Marca do tubo**: close na comissura com a régua em cm no tubo, MULHER ~21 cm e HOMEM ~23 cm; o Medbot ausculta os dois hemitórax; no "é por isso que", a radiografia real com a ponta do tubo marcada e "cerca de 5 cm acima da carina".
 - **Resumo e fim**: plano aberto com todas as peças (tubo com balonete, balão piloto, monitor com capnografia, marca na comissura), cada item da barra acendendo na fala e o selo "cada peça, uma falha resolvida"; "Salva pro plantão" e "Segue @omedbot".
 
 A legenda acende em destaque os nomes das peças (pílula lima) e os termos das falhas (pílula vermelha: estômago, esôfago, apneia, estenose, brônquio principal direito e parada cardíaca).
 
 ## Imagens
 
-Todos os desenhos são esquemas feitos por código (`src/cena.js`), com a etiqueta ESQUEMA sempre por cima. Os quatro pedidos de imagem real ficaram de fora desta versão:
+O visual principal é o esquema feito por código (`src/cena.js`), com a etiqueta ESQUEMA por cima do desenho (ela sai quando uma radiografia real cobre o visor). As imagens reais entram nos momentos de "mundo real", em quadros com o crédito (`foto` em `src/cena.js`, configuradas em `src/fotos.js`). O Commons respondeu 429 ao script (12 tentativas); o dono baixou os arquivos pelo navegador e os créditos estão em `assets/fotos/creditos.json`. Nada foi alterado nas imagens, só recortado.
 
-| Pedido | Achado no Commons (licença aberta) | Situação |
+| Fala | Imagem | Recorte e marcação |
 |---|---|---|
-| Raio-X com tubo bem posicionado (`marca`) | `File:ETtubeGoodPositionNo.png`, James Heilman, MD, CC BY-SA 4.0 (há também a versão com seta e o tubo no brônquio direito de Hellerhoff, CC BY-SA 4.0) | não baixou: o Commons respondeu 429 ao script |
-| Visão laringoscópica das pregas vocais (`laringoscopio`) | `File:Larynx endo 2.jpg` (laringe vista na endoscopia, CC BY-SA 3.0), pequena (478 × 295) | não baixou (429); o vídeo usa a glote desenhada |
-| Curva de capnografia (`capno`) | `File:Capnogram1.jpg` e `File:Capno3.jpg` (Rschiedon e Behzad39, CC BY-SA) | não baixou (429) |
-| Cufômetro (`cufometro`) | nenhuma foto aberta no Commons; o Openverse não respondeu nesta rede | esquema dos dedos com X vermelho |
+| `laringoscopio` | `File:Larynx endo 2.jpg`, Samir (en.wikipedia), CC BY-SA 3.0: a laringe vista de cima numa endoscopia, a glote em V com o ápice anterior em cima (como na laringoscopia direta) | quadro pequeno "glote real" no canto do visor, do "enxergar" ao "laringoscópio" |
+| `seletiva` | `File:Tubusspitze im rechten Hauptbronchus 64W - CR ap - 001.jpg`, Hellerhoff, CC BY-SA 4.0: radiografia com a ponta do tubo no brônquio principal direito | sem o texto "Thorax auf Station" e a marca R; anel vermelho na ponta do tubo, do "brônquio" até o "vertical", quando o esquema volta para os ângulos e o pulmão colapsado |
+| `marca` | `File:ETtubeGoodPositionNo.png`, James Heilman, MD, CC BY-SA 4.0: tubo bem posicionado | sem o texto do canto superior e a marca de lado; anel lima na ponta do tubo (fim da linha radiopaca) e a pílula "cerca de 5 cm acima da carina". A carina não é nítida nesta radiografia, por isso não foi marcada com um ponto |
 
-A cena já tem os quadros das fotos ligados (`FOTOS` em `src/fotos.js` e a função `foto`): com os arquivos em `assets/fotos/`, recortados por `tools/fotos.py`, basta preencher `src/fotos.js` (arquivo, crédito, recorte e, no raio-X, a posição da ponta do tubo e da carina) e renderizar de novo.
+Ficaram em esquema: a **curva de capnografia** (a imagem do Commons não foi enviada; o monitor desenhado mostra a curva) e o **cufômetro** (nenhuma foto aberta no Commons; a foto de produto enviada pelo dono não tem licença conhecida e mostra a marca do fabricante, então não foi usada; no lugar, dedos apertando o balão piloto com um X vermelho).
 
 ## Como foi feito
 
