@@ -1,0 +1,18 @@
+{
+  "_nota": "Formato raciocínio em cadeia (segundo vídeo, depois da intubação). Fechamento de sucesso espelhando a falha das pinças. Aprovado pelo dono.",
+  "voz": "pAPuuSJNHMlOqQrrh8hx",
+  "falas": [
+    { "cena": "gancho", "fala": "[serious] Se os rins do seu paciente pararem de vez, ele não vai ter mais uma rotina, vai ter uma máquina: hemodiálise, quatro horas, três vezes por semana, pelo resto da vida." },
+    { "cena": "ideia", "fala": "Então você tira um rim de outra pessoa e coloca nele." },
+    { "cena": "isquemia", "fala": "Mas fora do corpo, sem sangue, o rim começa a morrer. Então você lava e resfria o rim a quatro graus, numa solução de preservação. Essa é a isquemia fria. E é por isso que um rim aguenta atravessar o país, e um coração tem só umas quatro horas." },
+    { "cena": "fossa", "fala": "Mas tirar os rins doentes é uma cirurgia grande e sem ganho. Então o rim novo vai pra fossa ilíaca, ligado aos vasos ilíacos, com o ureter na bexiga. E é por isso que o transplantado fica com três rins." },
+    { "cena": "hiperaguda", "fala": "Mas você solta as pinças e, em minutos, ainda na mesa, o rim fica roxo e para. São anticorpos que o receptor já tinha contra o doador. Essa é a rejeição hiperaguda." },
+    { "cena": "prova", "fala": "Então, antes, você confere o grupo sanguíneo e mistura o soro do receptor com os linfócitos do doador. Essa é a prova cruzada. E é por isso que quem já teve várias gestações ou transfusões espera mais na fila." },
+    { "cena": "hla", "fala": "Mas semanas depois a creatinina sobe: os linfócitos T reconheceram o HLA do doador como estranho. Então você escolhe o doador com o HLA mais parecido. Idêntico, só em gêmeo idêntico: foi assim que deu certo o primeiro transplante, em mil novecentos e cinquenta e quatro." },
+    { "cena": "imuno", "fala": "Mas quase ninguém tem um gêmeo. Então você freia o sistema imune com imunossupressores, pelo resto da vida." },
+    { "cena": "tacrolimo", "fala": "Mas o tacrolimo, que protege o rim, também é nefrotóxico. Então você dosa o nível no sangue e ajusta a dose. E é por isso que o transplantado vive tirando sangue." },
+    { "cena": "sucesso", "fala": "[excited] Agora sim: você solta as pinças, o rim fica rosado e começa a fazer urina ainda na mesa. Seu paciente saiu da máquina." },
+    { "cena": "resumo", "fala": "Isquemia fria, fossa ilíaca, prova cruzada, HLA e imunossupressão com nível sérico: cada etapa do transplante existe por causa de uma falha." },
+    { "cena": "fim", "fala": "[excited] Salva pro plantão e me segue pra próxima aula!" }
+  ]
+}
