@@ -1,0 +1,16 @@
+{
+  "_nota": "Molde clássico do kit (estilo TC de crânio). Os 5 passos viram a barra de capítulos. Aprovado pelo dono.",
+  "voz": "pAPuuSJNHMlOqQrrh8hx",
+  "falas": [
+    { "cena": "gancho", "fala": "[excited] Hipercalemia no eletro: em cinco passos você reconhece o potássio alto antes do laboratório te ligar." },
+    { "cena": "gancho-2", "fala": "Decora: T apiculada, P que some, QRS largo, bradicardia e onda sinusoidal." },
+    { "cena": "regra", "fala": "Regra de ouro: a hipercalemia apaga o eletro de trás pra frente. Primeiro a repolarização, depois o átrio, por último o ventrículo." },
+    { "cena": "cap-t", "fala": "Primeiro, a onda T: alta, pontiaguda, simétrica e de base estreita, como uma tenda. Aparece cedo, em geral com o potássio acima de cinco e meio, e se vê melhor de V2 a V4." },
+    { "cena": "cap-p", "fala": "Segundo, a onda P: achata, alarga e desaparece, enquanto o intervalo PR se alonga. É o átrio parando, em geral acima de seis e meio." },
+    { "cena": "cap-qrs", "fala": "Terceiro, o QRS: alarga, fica bizarro e pode imitar bloqueio de ramo. Acima de sete, a condução ventricular já está comprometida." },
+    { "cena": "cap-bradi", "fala": "Quarto, o ritmo: bradicardia, ritmo juncional lento e bloqueio atrioventricular de alto grau." },
+    { "cena": "cap-seno", "fala": "[serious] Quinto, a onda sinusoidal: o QRS largo se funde com a T numa onda só. Daqui pra fibrilação ventricular ou assistolia são minutos." },
+    { "cena": "resumo", "fala": "T apiculada, P que some, QRS largo, bradicardia e onda sinusoidal. E eletro alterado com potássio alto é gluconato de cálcio na hora, sem esperar o próximo exame." },
+    { "cena": "fim", "fala": "[excited] Salva pro plantão e me segue pra próxima aula!" }
+  ]
+}

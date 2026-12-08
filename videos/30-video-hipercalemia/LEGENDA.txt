@@ -1,0 +1,19 @@
+Hipercalemia no ECG em 5 passos: reconheça o potássio alto antes do laboratório te ligar.
+
+Regra de ouro: a hipercalemia apaga o eletro de trás pra frente. Primeiro a repolarização (T), depois o átrio (P), por último o ventrículo (QRS).
+
+1. T apiculada (K⁺ > 5,5, aproximado): alta, pontiaguda, simétrica e de base estreita, em tenda. É a alteração mais precoce e se vê melhor de V2 a V4
+2. P que some (K⁺ > 6,5): a P achata, alarga e desaparece, enquanto o intervalo PR se alonga. É o átrio parando
+3. QRS largo (K⁺ > 7): o QRS alarga, fica bizarro e pode imitar bloqueio de ramo. A condução ventricular já está comprometida
+4. Bradicardia: ritmo juncional lento e bloqueio atrioventricular de alto grau
+5. Onda sinusoidal: o QRS largo se funde com a T numa onda só. Daqui para fibrilação ventricular ou assistolia são minutos
+
+Os cortes de potássio são aproximados: a correlação entre o nível sérico e o eletro é fraca, e eletro normal não exclui hipercalemia.
+
+Conduta: eletro alterado com potássio alto é gluconato de cálcio na hora, sem esperar o próximo exame. O cálcio protege o coração (estabiliza a membrana) mas não baixa o potássio: o tratamento para reduzir o K⁺ vem junto.
+
+Salva pro plantão e manda pro seu grupo do internato.
+
+Imagens: Wikimedia Commons (Agbayani e Gonzales CC BY 4.0; Ecgtocardiology e Michael Rosengarten, CardioNetworks, CC BY-SA 3.0). Os traçados marcados como esquema foram feitos para o vídeo.
+
+#hipercalemia #ecg #eletrocardiograma #cardiologia #emergencia #medicina #estudantedemedicina #residenciamedica #omedbot

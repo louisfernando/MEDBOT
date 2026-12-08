@@ -1,14 +1,19 @@
-Intubação orotraqueal: cada peça existe por causa de uma falha. Se o paciente para de respirar, em poucos minutos você não tem um paciente, tem uma parada cardíaca.
+Intubação orotraqueal em 6 peças: cada uma existe para consertar a falha da anterior.
 
-1. Laringoscópio, contra o tubo às cegas: a faringe é uma encruzilhada (traqueia na frente, esôfago atrás) e o tubo passado às cegas escorrega para o esôfago. A lâmina na valécula levanta a língua e a epiglote até expor as pregas vocais.
-2. Pré-oxigenação, contra a apneia: O₂ a 100% por 3 minutos troca o nitrogênio da capacidade residual funcional por oxigênio e cria uma reserva que atrasa a dessaturação durante a laringoscopia.
-3. Balonete, contra o vazamento: o tubo é mais fino que a traqueia; sem balonete o ar escapa em volta e a secreção da orofaringe desce para o pulmão (broncoaspiração).
-4. Cufômetro, contra a isquemia: balonete cheio demais comprime a mucosa, corta a perfusão e pode deixar estenose de traqueia. Pressão entre 20 e 30 cmH₂O, medida com manômetro, nunca apertando o balão piloto no dedo.
-5. Capnografia, contra o tubo no esôfago: a pré-oxigenação esconde a intubação esofágica (a SpO₂ só cai minutos depois) e a ausculta engana. Só o tubo na traqueia desenha a curva de CO₂ expirado, respiração após respiração. Sem curva, o tubo está no lugar errado até prova em contrário.
-6. Marca do tubo, contra a intubação seletiva: tubo fundo demais desce para o brônquio principal direito, mais vertical, e só um pulmão ventila. Confira a marca (cerca de 21 cm na mulher e 23 cm no homem), ausculte os dois hemitórax e, no raio-X, procure a ponta do tubo acima da carina.
+O problema: paciente em apneia (anestesia, rebaixamento de consciência) dessatura em minutos e evolui para parada cardíaca. Alguém precisa ventilar por ele.
 
-Salva pro plantão e manda pro seu grupo do internato.
+1. Laringoscópio: bolsa e máscara mandam ar também para o estômago, que distende e regurgita para a traqueia (broncoaspiração). Então você passa um tubo direto na traqueia. Mas a faringe é uma encruzilhada, traqueia na frente e esôfago atrás, e às cegas o tubo vai para o esôfago. A lâmina na valécula levanta a língua e a epiglote e expõe as pregas vocais: o tubo passa sob visão direta
+2. Pré-oxigenação: enquanto você procura a glote, o paciente está em apneia e a saturação despenca. Por isso, antes: O₂ a 100% por 3 minutos troca o nitrogênio da capacidade residual funcional por oxigênio e ganha tempo de apneia segura
+3. Balonete: o tubo é mais fino que a traqueia. Sem vedação, o ar vaza em volta e a secreção da orofaringe desce para o pulmão. O balonete insuflado sela a traqueia
+4. Cufômetro: balonete cheio demais comprime a mucosa, corta a perfusão e pode deixar estenose de traqueia. Pressão entre 20 e 30 cmH₂O, medida com manômetro. Apertar o balão piloto no dedo não mede nada
+5. Capnografia: a pré-oxigenação esconde a intubação esofágica (a SpO₂ só cai minutos depois) e a ausculta engana. Só o tubo na traqueia desenha a curva de CO₂ expirado, respiração após respiração. Sem curva, o tubo está no lugar errado até prova em contrário
+6. Marca do tubo: fundo demais, o tubo entra no brônquio principal direito, mais vertical, e só um pulmão ventila. Confira a marca (perto de 21 cm na mulher e 23 cm no homem), ausculte os dois hemitórax e, no raio-X, a ponta do tubo fica cerca de 5 cm acima da carina
 
-Imagens reais via Wikimedia Commons: radiografia com o tubo bem posicionado, James Heilman, MD (CC BY-SA 4.0); radiografia com o tubo no brônquio principal direito, Hellerhoff (CC BY-SA 4.0); laringe vista de cima, Samir, Wikipédia em inglês (CC BY-SA 3.0). Os demais desenhos são esquemas feitos para o vídeo.
+Regra de ouro: tubo passado não é tubo no lugar. Quem confirma é a curva da capnografia, não a saturação nem a ausculta.
 
-#intubacao #intubacaoorotraqueal #viaaerea #emergencia #anestesiologia #medicina #estudantedemedicina #internato #omedbot
+Salva pra revisar antes do plantão e manda pra quem vai rodar na emergência ou na anestesia.
+Qual dessas falhas você já viu acontecer? Comenta aqui.
+
+Imagens: Wikimedia Commons (James Heilman, MD CC BY-SA 4.0; Hellerhoff CC BY-SA 4.0; Samir, Wikipédia em inglês, CC BY-SA 3.0). Os demais desenhos são esquemas feitos para o vídeo.
+
+#intubacao #intubacaoorotraqueal #viaaerea #anestesiologia #emergencia #medicina #estudantedemedicina #residenciamedica #enamed #omedbot
