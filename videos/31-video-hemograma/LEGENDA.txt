@@ -1,0 +1,15 @@
+Como interpretar hemograma em 5 passos: da anemia à suspeita de leucemia.
+
+Regra de ouro: leia uma série de cada vez, sempre em número absoluto, e só no fim junte as três.
+
+1. Hemoglobina: abaixo de 13 g/dL no homem e de 12 g/dL na mulher é anemia (corte da OMS para adultos; muda na gestação, na infância e na altitude). O resto do hemograma diz qual
+2. VCM + RDW: VCM abaixo de 80 fL é microcítica (ferropenia, talassemia); acima de 100 fL, macrocítica (B12, folato, álcool). O RDW desempata: alto na ferropenia, normal no traço talassêmico. É regra prática; quem confirma é a ferritina e a eletroforese de hemoglobina
+3. Leucócitos pelo diferencial absoluto (o percentual engana): neutrofilia com desvio à esquerda sugere infecção bacteriana, linfocitose sugere vírus, eosinofilia sugere parasitose ou alergia. Sugere, não fecha diagnóstico
+4. Plaquetas: abaixo de 150 mil/µL é plaquetopenia. Antes de se assustar, descarte a pseudoplaquetopenia do EDTA: procure grumos na lâmina e colete de novo em citrato
+5. As 3 séries juntas: duas ou três caindo juntas (bi ou pancitopenia) ou blasto no diferencial, e o problema costuma estar na medula. Aí é esfregaço e hematologista
+
+Salva pro plantão e manda pro seu grupo do internato.
+
+Imagens reais de lâmina via Wikimedia Commons: Paulo Henrique Orlandi Mourão (CC BY-SA 3.0); Ed Uthman (CC BY 2.0); Prof. Erhabor Osaro (CC BY-SA 4.0); Hanna Sörensson (CC BY-SA 2.0); Echinaceapallida (CC BY-SA 4.0). O laudo é um modelo com paciente fictício, e os desenhos marcados como esquema foram feitos para o vídeo.
+
+#hemograma #hematologia #anemia #exameslaboratoriais #medicina #estudantedemedicina #internato #residenciamedica #omedbot

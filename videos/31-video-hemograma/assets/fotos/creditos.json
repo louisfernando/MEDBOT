@@ -1,0 +1,9 @@
+{
+ "blasto": {"arquivo": "blasto.jpg", "titulo": "File:Myeloblast with Auer Rod smear 2009-11-23.JPG", "pagina": "https://commons.wikimedia.org/wiki/File:Myeloblast_with_Auer_Rod_smear_2009-11-23.JPG", "licenca": "CC BY-SA 3.0", "autor": "Paulo Henrique Orlandi Mourão", "obs": "mieloblasto com bastonete de Auer; baixado pelo dono (o Commons responde 429 ao script nesta máquina)"},
+ "micro": {"arquivo": "micro.jpg", "titulo": "File:Iron-deficiency Anemia, Peripheral Blood Smear (4422704616).jpg", "pagina": "https://commons.wikimedia.org/wiki/File:Iron-deficiency_Anemia,_Peripheral_Blood_Smear_(4422704616).jpg", "licenca": "CC BY 2.0", "autor": "Ed Uthman", "obs": "ferropenia avançada, hemácias microcíticas e hipocrômicas"},
+ "grumo": {"arquivo": "grumo.jpg", "titulo": "File:Platelet Clumping 8.jpg", "pagina": "https://commons.wikimedia.org/wiki/File:Platelet_Clumping_8.jpg", "licenca": "CC BY-SA 4.0", "autor": "Prof. Erhabor Osaro", "obs": "grumos plaquetários (pseudotrombocitopenia)"},
+ "hiperseg": {"arquivo": "hiperseg.jpg", "titulo": "File:Hyperlobated Neutrophil (8612790151).jpg", "pagina": "https://commons.wikimedia.org/wiki/File:Hyperlobated_Neutrophil_(8612790151).jpg", "licenca": "CC BY 2.0", "autor": "Ed Uthman", "obs": "neutrófilo hipersegmentado em anemia megaloblástica"},
+ "bastao": {"arquivo": "bastao.jpg", "titulo": "File:Band neutrophil (16694694661).jpg", "pagina": "https://commons.wikimedia.org/wiki/File:Band_neutrophil_(16694694661).jpg", "licenca": "CC BY-SA 2.0", "autor": "Hanna Sörensson"},
+ "linfo": {"arquivo": "linfo.jpg", "titulo": "File:Blood-lymphocyte2.jpg", "pagina": "https://commons.wikimedia.org/wiki/File:Blood-lymphocyte2.jpg", "licenca": "CC BY-SA 4.0", "autor": "Echinaceapallida"},
+ "eos": {"arquivo": "eos.jpg", "titulo": "File:Blood-eosinophil1.jpg", "pagina": "https://commons.wikimedia.org/wiki/File:Blood-eosinophil1.jpg", "licenca": "CC BY-SA 4.0", "autor": "Echinaceapallida"}
+}
