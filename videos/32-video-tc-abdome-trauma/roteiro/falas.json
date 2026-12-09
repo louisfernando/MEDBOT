@@ -1,0 +1,16 @@
+{
+  "_nota": "Molde clássico do kit, continuação da TC de crânio (série da TC). Os 5 passos viram a barra de capítulos. Aprovado pelo dono.",
+  "voz": "pAPuuSJNHMlOqQrrh8hx",
+  "falas": [
+    { "cena": "gancho", "fala": "[serious] O paciente está estável. A TC, não. Em cinco passos você lê a TC de abdome no trauma antes do laudo." },
+    { "cena": "gancho-2", "fala": "Decora: sangue livre, fígado e baço, intestino, rim e bexiga, osso e retroperitônio." },
+    { "cena": "regra", "fala": "Regra de ouro: siga o sangue. O coágulo mais denso fica colado no órgão que sangrou, e contraste vazando, branco como a aorta, é sangramento ativo." },
+    { "cena": "cap-sangue", "fala": "Primeiro, o sangue livre: procure no espaço de Morison, nas goteiras parietocólicas e na pelve, o ponto mais baixo. Hemoperitônio é mais denso que água, acima de trinta unidades Hounsfield." },
+    { "cena": "cap-solidas", "fala": "Segundo, fígado e baço: laceração é uma fenda hipodensa, hematoma subcapsular é uma lente que comprime o órgão. Com blush, é sangramento ativo: angioembolização ou cirurgia." },
+    { "cena": "cap-intestino", "fala": "Terceiro, intestino e mesentério: pneumoperitônio, parede espessada e borramento da gordura. E líquido livre sem lesão de víscera sólida é víscera oca até prova em contrário." },
+    { "cena": "cap-urinario", "fala": "Quarto, rim e bexiga: laceração renal e, na fase excretora, contraste vazando do sistema coletor. Suspeita de bexiga rota pede cistotomografia, com contraste pela sonda." },
+    { "cena": "cap-osso", "fala": "[serious] Quinto, osso e retroperitônio: fratura de pelve, de coluna e hematoma retroperitoneal. Pelve instável pode sangrar litros sem sangue nenhum no peritônio." },
+    { "cena": "resumo", "fala": "Sangue livre, fígado e baço, intestino, rim e bexiga, osso e retroperitônio. Estável na maca não quer dizer estável na TC." },
+    { "cena": "fim", "fala": "[excited] Salva pro plantão e me segue pra próxima aula!" }
+  ]
+}
